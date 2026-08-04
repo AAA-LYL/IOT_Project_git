@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Q_SQLite</class>
+ <widget class="QWidget" name="Q_SQLite">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>816</width>
+    <height>482</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">    background-color: #1e1e2e;
+</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <layout class="QVBoxLayout" name="verticalLayout_5">
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>识别记录与结果</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableView" name="photoview">
+         <property name="minimumSize">
+          <size>
+           <width>180</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>800</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QPushButton" name="Look_photo">
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+         </property>
+         <property name="text">
+          <string>查看历史图片</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="photo_time_select">
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+         </property>
+         <property name="text">
+          <string>时间段识别记录查询</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="image_wa">
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+         </property>
+         <property name="text">
+          <string>查看有人记录</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="photo_delete_2">
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+         </property>
+         <property name="text">
+          <string>记录删除</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item row="0" column="1">
+    <layout class="QVBoxLayout" name="verticalLayout_9">
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_7">
+         <item>
+          <widget class="QLabel" name="label_3">
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>15</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>识别前</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="srcphoto">
+           <property name="minimumSize">
+            <size>
+             <width>250</width>
+             <height>187</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">    background-color: #151525;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    qproperty-alignment: AlignCenter;
+    qproperty-scaledContents: true;
+    min-height: 200px;</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_8">
+         <item>
+          <widget class="QLabel" name="label_4">
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>15</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>识别后</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="processedImage">
+           <property name="minimumSize">
+            <size>
+             <width>250</width>
+             <height>187</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">    background-color: #151525;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    qproperty-alignment: AlignCenter;
+    qproperty-scaledContents: true;
+    min-height: 200px;</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_6">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout">
+         <item>
+          <widget class="QLabel" name="label">
+           <property name="text">
+            <string>传感器数据记录</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableView" name="dataview">
+           <property name="minimumSize">
+            <size>
+             <width>500</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="verticalLayout_4">
+         <property name="spacing">
+          <number>2</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <widget class="QPushButton" name="data_time_select">
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+             </property>
+             <property name="text">
+              <string>时间段数据查询</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="delete_data">
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+             </property>
+             <property name="text">
+              <string>删除数据</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QPushButton" name="data_wa">
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+           </property>
+           <property name="text">
+            <string>异常结果记录</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="quit">
+           <property name="minimumSize">
+            <size>
+             <width>146</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #2d2d4d;
+    color: #e0e0e0;
+    border: 1px solid #3a3a5a;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-width: 120px;
+}
+
+QPushButton:hover {
+    background-color: #3a3a6a;
+    border: 1px solid #4a4a8a;
+    color: #ffffff;
+}
+
+QPushButton:pressed {
+    background-color: #252545;
+}
+
+QPushButton:checked {
+    background-color: #2962ff;
+    color: white;
+    border: 1px solid #3a7aff;
+}</string>
+           </property>
+           <property name="text">
+            <string>返回控制台</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

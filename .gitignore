@@ -1,0 +1,33 @@
+# Qt build output
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.exe
+/IOT_Project
+/Makefile
+/Makefile.*
+/moc_*.cpp
+/moc_*.h
+/ui_*.h
+/qrc_*.cpp
+/.qmake.stash
+
+# Out-of-source build directories
+/build*/
+/debug/
+/release/
+
+# Qt Creator and language-server state
+*.pro.user
+*.pro.user.*
+/.qtcreator/
+/.qtc_clangd/
+/.cache/
+
+# Runtime data
+/*.db
+/Photo/
+
