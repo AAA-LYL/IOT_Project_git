@@ -1,41 +1,56 @@
 # IoT Linux Device Console
 
-基于 Qt Widgets 开发的 Linux 物联网设备端。程序通过 MQTT 接收多房间环境数据并下发灯光控制命令，同时集成本地 I2C 传感器、摄像头、HTTP 图像推理、SQLite 历史记录、实时曲线和阈值告警。
+[中文说明](./README_zh.md)
 
-当前仓库分支说明：
+A Qt Widgets application for Linux-based IoT gateways and local control devices. It combines MQTT communication, local sensor access, lighting control, camera capture, HTTP image inference, SQLite history, live charts, and threshold alarms in one multi-room monitoring console.
 
-- `linux`：Linux 设备端，本分支
-- `windows-android`：Windows/Android 客户端，后续提交
+This branch contains the Linux device-side implementation. The `windows-android` branch contains the desktop client implementation without Linux character-device access.
 
-## 主要功能
+## Features
 
-- 使用 Qt MQTT 订阅传感器数据，并通过 JSON 消息控制指定房间灯光
-- 断线后定时重连 MQTT Broker
-- 通过 `/dev/gy39` 读取光照、温度、气压、湿度和海拔数据
-- 通过 `/dev/dtsled` 控制本地 LED 字符设备
-- 采集摄像头画面，并将 Base64 图像提交到 HTTP 推理接口
-- 使用 Qt Charts 展示实时数据曲线
-- 使用 SQLite 按房间保存、查询和显示历史数据
-- 支持监测项开关、上下限设置和告警队列展示
+- MQTT telemetry subscription and JSON message parsing
+- MQTT lighting commands for individual rooms
+- Automatic broker reconnection after connection loss
+- Multi-room monitoring and control panels
+- Local environmental data from the `/dev/gy39` character device
+- Local LED control through the `/dev/dtsled` character device
+- Live environmental charts with Qt Charts
+- SQLite history storage, filtering, and table display
+- Configurable monitoring items and upper/lower alarm thresholds
+- Queued warning windows for abnormal measurements
+- Camera preview and video-frame capture
+- Base64 image upload to an HTTP inference endpoint
 
-## 技术栈
+## Technology Stack
 
 - C++17
-- Qt 5 Widgets / Charts / SQL / Multimedia / Network / MQTT
+- Qt 5 Widgets
+- Qt Charts, SQL, Multimedia, Network, and MQTT
 - SQLite
-- Linux 字符设备与 POSIX I/O
-- MQTT、HTTP、JSON
-- GStreamer 多媒体后端
+- Linux character devices and POSIX I/O
+- MQTT, HTTP, and JSON
+- GStreamer multimedia backend
 
-## 构建环境
+## Project Structure
 
-需要安装 Qt 5，并确保当前 Qt Kit 包含以下模块：
+- `mainwindow.*`: MQTT lifecycle, room management, and telemetry dispatch
+- `controlpanel.*`: room dashboard, charts, camera, and device control
+- `local_controlpanel.*` and `i2c_val.*`: Linux sensor access and local LED control
+- `camers.*` and `videoprober.*`: camera management and video-frame probing
+- `image_http.*`: Base64 image conversion and HTTP inference requests
+- `q_sqlite.*`, `table.*`, and `customsqltablemodel.*`: historical data storage and presentation
+- `setdata.*`, `warning.*`, and `warning_queue.*`: threshold settings and warning management
 
-```text
-core gui widgets charts sql multimedia multimediawidgets network mqtt
-```
+## Requirements
 
-在 Linux 终端执行：
+- Linux with Qt 5 development tools
+- Qt modules: `core`, `gui`, `widgets`, `charts`, `sql`, `multimedia`, `multimediawidgets`, `network`, and `mqtt`
+- GStreamer runtime and Qt multimedia plugins
+- A reachable MQTT broker
+- Optional HTTP image inference service
+- Optional device drivers exposing `/dev/gy39` and `/dev/dtsled`
+
+## Build
 
 ```bash
 qmake IOT_Project.pro
@@ -43,37 +58,32 @@ make -j$(nproc)
 ./IOT_Project
 ```
 
-## 运行配置
+The application selects GStreamer as its preferred Qt Multimedia backend at startup.
 
-运行前请在 `mainwindow.h` 中按实际环境修改：
+## Configuration
 
-- `mqtt`：MQTT Broker 地址
-- `mqtt_pulish`：设备数据订阅主题
-- `mqtt_topic`：控制命令发布主题
-- `http_url`：图像推理服务地址
-- `RoomMax`：房间数量
+Update the following constants in `mainwindow.h` before running the application:
 
-MQTT 客户端标识、用户名和密码当前在 `mainwindow.cpp` 的 `MqttSetInt` 调用处设置。公开部署时建议改为配置文件或环境变量，不要提交真实凭据。
+- `mqtt`: MQTT broker address
+- `mqtt_pulish`: telemetry subscription topic
+- `mqtt_topic`: control-command publication topic
+- `http_url`: image inference endpoint
+- `RoomMax`: number of rooms
 
-本地硬件功能依赖 `/dev/gy39` 和 `/dev/dtsled`。缺少对应驱动时，远程 MQTT、数据库和界面功能仍可独立调试，但本地传感器及 LED 控制不可用。
+MQTT client IDs and placeholder credentials are passed to `MqttSetInt` in `mainwindow.cpp`. Keep real credentials outside version control for public deployments.
 
-## 数据流程
+The local hardware path expects `/dev/gy39` to return light, temperature, pressure, humidity, and altitude values, while `/dev/dtsled` accepts the local LED state. Remote MQTT, database, chart, and camera interfaces can still be developed without these drivers, but local sensor and LED operations will be unavailable.
+
+## Data Flow
 
 ```text
-传感器节点 -> MQTT Broker -> Linux Qt 设备端 -> 实时曲线 / SQLite / 告警
+Remote nodes -> MQTT broker -> Linux Qt console -> charts / SQLite / alarms
                                       |
-                                      +-> MQTT 控制命令 -> 房间灯光
-                                      +-> 摄像头帧 -> HTTP 推理服务
-                                      +-> I2C 字符设备 -> 本地传感器与 LED
+Local sensor <- /dev/gy39 ------------+
+Local LED    <- /dev/dtsled -----------+
+                                      +-> MQTT commands -> room lighting
+                                      +-> camera frames -> HTTP inference service
 ```
 
-## 源码说明
+Generated object files, Qt MOC/UI output, local databases, executables, and Qt Creator user settings are excluded from version control.
 
-- `mainwindow.*`：MQTT 连接、房间管理和全局数据分发
-- `controlpanel.*`：房间监控、曲线、摄像头和控制面板
-- `local_controlpanel.*`、`i2c_val.*`：Linux 本地硬件数据与 LED 控制
-- `camers.*`、`videoprober.*`、`image_http.*`：摄像头采集、视频帧探测和 HTTP 推理
-- `q_sqlite.*`、`table.*`、`customsqltablemodel.*`：历史数据存储与展示
-- `setdata.*`、`warning.*`、`warning_queue.*`：阈值配置与告警管理
-
-编译生成物、Qt 自动生成文件、运行数据库和 Qt Creator 用户配置均未纳入版本控制。
