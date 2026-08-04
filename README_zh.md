@@ -4,7 +4,7 @@
 
 基于 Qt Widgets 开发的 Linux 物联网网关与本地控制程序。项目将 MQTT 通信、本地传感器读取、灯光控制、摄像头采集、HTTP 图像推理、SQLite 历史记录、实时曲线和阈值告警整合到一个多房间监控界面中。
 
-当前分支为 Linux 设备端实现。`windows-android` 分支用于保存不包含 Linux 字符设备访问的桌面客户端版本。
+当前分支为 Linux 设备端实现。`windows` 分支用于保存不包含 Linux 字符设备访问的 Windows 桌面客户端版本。
 
 ## 主要功能
 

@@ -4,7 +4,7 @@
 
 A Qt Widgets application for Linux-based IoT gateways and local control devices. It combines MQTT communication, local sensor access, lighting control, camera capture, HTTP image inference, SQLite history, live charts, and threshold alarms in one multi-room monitoring console.
 
-This branch contains the Linux device-side implementation. The `windows-android` branch contains the desktop client implementation without Linux character-device access.
+This branch contains the Linux device-side implementation. The `windows` branch contains the Windows desktop client without Linux character-device access.
 
 ## Features
 
@@ -86,4 +86,3 @@ Local LED    <- /dev/dtsled -----------+
 ```
 
 Generated object files, Qt MOC/UI output, local databases, executables, and Qt Creator user settings are excluded from version control.
-
