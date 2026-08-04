@@ -14,7 +14,6 @@
 #include <QCameraViewfinderSettings>
 #include <QStatusBar>
 #include <QTimer>
-#include <QCoreApplication>
 
 namespace  data{
 
@@ -34,20 +33,22 @@ struct data_value
     bool led=false;
 };
 const int RoomMax=3;//可启用房间数
-const QString Dataname[6]={"Lux","Temp","air","hr","alt","data2"};//变量名
-const QString tabelname[6]={"光照强度","温度","气压","湿度","海拔","数据2"};//变量中文名
-const QString units[6]={"(lux)","(°C)","(pa)","(%)","(m)","(u2)"};//变量单位
+const QString Dataname[6]={"Lux","Temp","Hum","Shuntv","Vol","data2"};//变量名
+const QString tabelname[6]={"光照强度","温度","湿度","电流","电压","数据2"};//变量中文名
+const QString units[6]={"(lux)","(°C)","(%)","(mA)","(Vcc)","(u2)"};//变量单位
 }
 extern double tresholds[6];//数据高位阈值
 extern double treshoudls_low[6];//数据低位阈值
-const QString mqtt = "172.20.10.4";//mqtt服务器地址
+const QString mqtt = "127.0.0.1";//mqtt服务器地址
 const QString mqtt_pulish="test1data";//订阅主题
 const QString mqtt_topic = "test1";//发布主题
-const QString http_url = "http://172.20.10.4:5000/infer";//http yolo识别api接口
-extern QString Photo_Dir;//图片存储地址
+const QString http_url = "http://127.0.0.1:5000/infer";//http yolo识别api接口
+const QString Photo_Dir="D:/Pictures/photo/";//图片存储地址
 extern int get_dataIs_Index();//当前启动的数据数量
 
 extern bool IsDataEnabled[6];//对应为1时启用
+
+extern QCamera *Cameras[];//相机实例
 
 extern QList<QCameraInfo> cameras;        //相机列表
 extern QString token;

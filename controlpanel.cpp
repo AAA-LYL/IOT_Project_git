@@ -38,7 +38,12 @@ ControlPanel::ControlPanel(QWidget *parent, int room) :
     /////////////////endl/////////////////
 
 
-    connect(ui->Led,&QPushButton::clicked,this,&ControlPanel::on_led);//点击后发送给主框架让它发送指令给硬件c
+    connect(ui->Led,&QPushButton::clicked,this,[=]
+    {
+        emit returnroom(value.room);
+        if(value.led)ui->LedStatus->setText(QString("当前状态:开启"));
+       else ui->LedStatus->setText(QString("当前状态:关闭"));
+    });//点击后发送给主框架让它发送指令给硬件c
     connect(ui->quit,&QPushButton::clicked,this,[=]{this->hide();});//点击后隐藏
     camers = new Camers(ui,this);//创建初始视频捕捉
     ///////////////////////设置初始标签/////////////////////
@@ -66,10 +71,14 @@ ControlPanel::ControlPanel(QWidget *parent, int room) :
 
     //////////////////////////////////////end/////////////////////////////////////////////////////////
      /////////////////////////////////////////////视频再捕捉//////////////////////////////////////////////////
-
+    prober = new videoprober;
     //if(!prober->attachToSource(NULL));
 
     connect(IMAGE,&image_http::topeopel,this,[=](int peopel){ui->people->setText(QString("当前画面人数%1").arg(peopel));});
+    connect(prober, &videoprober::frameProcessed,
+     [&](const QImage &img) {
+            imge=new QImage (img);
+    });//帧处理
 
     ///////////////////////////////////截图处理///////////////////////////////////
     connect(ui->photo,&QPushButton::released,this,[=]
@@ -78,8 +87,7 @@ ControlPanel::ControlPanel(QWidget *parent, int room) :
        {
        ///////////////////////图片处理////////////////////
        QPixmap Pix;
-       QImage image=camers->GetCameraImage();
-       if(image.isNull()) qDebug() << "图片空";
+       QImage image=imge->copy();
        time = QDateTime::currentDateTime().toString("yyyy-MM-ddTHH:mm:ssZ");//当前时间
        QString str=time;
        QString safeTime = str.replace(":", "-");
@@ -91,8 +99,7 @@ ControlPanel::ControlPanel(QWidget *parent, int room) :
        } else {
            qDebug() << "目录创建成功：" << QDir::toNativeSeparators(D);
        }
-       QImage returnimage =  image_http::Base64toImage( IMAGE->post_image( image_http::imageToBase64(image)));//获取识别图
-
+       QImage returnimage =  image_http::Base64toImage( IMAGE->post_image( image_http::imageToBase64(*imge)));//获取识别图
        //connect()
        if(!returnimage.isNull()){
            QSize targetSize = ui->label_widget->size();
@@ -106,10 +113,11 @@ ControlPanel::ControlPanel(QWidget *parent, int room) :
              returnimage.save(QString("%1/%2").arg(D).arg("processedImage.jpg"));
              qDebug()<<time<<D;
 
-       }else {qDebug()<<"返回图片空"; return ;}
+        }else return ;
 
 
-       }else{
+        }else
+       {
            qDebug()<<"请打开摄像头资源";
        }
         ////////////////////////end/////////////////////////
@@ -140,15 +148,17 @@ ControlPanel::ControlPanel(QWidget *parent, int room) :
 
 
 
-   connect(ui->cameras,QOverload<int>::of(&QComboBox::currentIndexChanged),this,[=](int index){
+   connect(ui->cameras,QOverload<int>::of(&QComboBox::currentIndexChanged),prober,[=](int index){
+        prober->attachToSource(NULL);
+       imge=new QImage;
        ui->label_widget->clear();
        if(index!=0){
-           camers->camera = new QCamera(cameras[index-1]);//切换摄像头
+           prober->attachToSource(Cameras[index-1]);
        }else
        {
+           prober->attachToSource(NULL);
            ui->people->setText("   无识别");
        }
-       camers->SwitchCameraSlot(index);
    });
     ////////////////////////////////////////////end/////////////////////////////////////
 
@@ -268,7 +278,7 @@ ControlPanel::ControlPanel(QWidget *parent, int room) :
       LowLine->append(t.toMSecsSinceEpoch(),0);
       int h=0;
       for(int i =0;i<6;i++)
-      {
+    {
         if(IsData[i]&&IsDataEnabled[i])
         {
             //h+=20;
@@ -501,13 +511,6 @@ sql->Table->QSqlAdd(value);
 
 
 //////////////////////////end///////////////////////////////////
-}
-
-void ControlPanel::on_led()
-{
-    emit returnroom(value.room);
-    if(value.led)ui->LedStatus->setText(QString("当前状态:开启"));
-    else ui->LedStatus->setText(QString("当前状态:关闭"));
 }
 //
 void ControlPanel::DataChartUp()

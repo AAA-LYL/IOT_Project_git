@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>s_elect</class>
- <widget class="QWidget" name="s_elect">
+ <class>select</class>
+ <widget class="QWidget" name="select">
   <property name="geometry">
    <rect>
     <x>0</x>

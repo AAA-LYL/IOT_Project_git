@@ -39,6 +39,7 @@ QString image_http::post_image(QByteArray img)
     QByteArray imgdata="{\"image\":\"data:image/png;base64,"+img+"\"}";
     //QString url="http://127.0.0.1:5000/infer";
     QString image;
+
     if(post_sync(http_url,header,imgdata,replyData))
     {
         QJsonObject obj = QJsonDocument::fromJson(replyData).object();//将接收到的QByteArray的类转换成QJson类方便接下来处理
@@ -89,6 +90,7 @@ QString image_http::post_token()
     return "失败";
 }
 QByteArray image_http::imageToBase64(QImage img){
+
     QByteArray ba;//文件转换
     QBuffer buf(&ba);//用QByteArray构造QBuffer
     buf.open(QIODevice::WriteOnly);
@@ -128,7 +130,6 @@ bool image_http::post_sync(QString url,QMap<QString,QString>header ,QByteArray &
       request.setRawHeader(it.key().toLatin1(),it.value().toLatin1());
   }
   QNetworkReply *replay =  manager.post(request,requestDate);//发送包
-
   //以上将url和header整合到request中
   QEventLoop l;//事件循环的开始
   connect(replay,&QNetworkReply::finished,&l,&QEventLoop::quit);//当接收到完成信号时，发送信号给事件循环类，使其退出

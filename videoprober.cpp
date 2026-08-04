@@ -16,63 +16,37 @@ bool videoprober::attachToSource(QMediaObject *source) {
     }
 }
 void videoprober::handleFrame(const QVideoFrame &frame) {
-    // 采样控制：每30帧处理1次
-    if (++m_frameCounter % 30 != 0) return;
+    // 采样控制：每3帧处理1次（可调节）
+    if (++m_frameCounter % 6 != 0) return;
 
     QVideoFrame cloneFrame(frame);
     if (!cloneFrame.map(QAbstractVideoBuffer::ReadOnly)) {
         qWarning() << "视频帧获取失败";
         return;
+    }//
+
+    // 自动检测并转换格式
+    QImage::Format format = QVideoFrame::imageFormatFromPixelFormat(
+        cloneFrame.pixelFormat());
+
+    if (format == QImage::Format_Invalid) {
+        // 不支持的格式转换为RGB32
+        format = QImage::Format_RGB32;
+        qDebug() << "Unsupported format, converting to RGB32";
     }
 
-    // 获取帧的尺寸
-    int width = cloneFrame.width();
-    int height = cloneFrame.height();
+    // 创建图像（不复制数据）
+    QImage image(
+        cloneFrame.bits(),
+        cloneFrame.width(),
+        cloneFrame.height(),
+        cloneFrame.bytesPerLine(),
+        format
+    );
 
-    QVideoFrame::PixelFormat pixelFormat = cloneFrame.pixelFormat();
-    qDebug() << "视频帧格式:" << pixelFormat << "尺寸:" << width << "x" << height;
-
-    // 创建目标图像
-    QImage image(width, height, QImage::Format_RGB32);
-    const uchar* frameData = cloneFrame.bits();
-
-    // YUYV转RGB转换
-    for (int y = 0; y < height; ++y) {
-        const uchar* yuyvLine = frameData + y * cloneFrame.bytesPerLine();
-        QRgb* rgbLine = reinterpret_cast<QRgb*>(image.scanLine(y));
-
-        for (int x = 0; x < width; x += 2) {
-            // 读取YUYV格式的4个字节 (Y0 U0 Y1 V0)
-            int y0 = yuyvLine[x * 2];
-            int u = yuyvLine[x * 2 + 1];
-            int y1 = yuyvLine[x * 2 + 2];
-            int v = yuyvLine[x * 2 + 3];
-
-            // YUV转RGB公式
-            auto yuvToRgb = [](int y, int u, int v) -> QRgb {
-                int c = y - 16;
-                int d = u - 128;
-                int e = v - 128;
-
-                int r = qBound(0, (298 * c + 409 * e + 128) >> 8, 255);
-                int g = qBound(0, (298 * c - 100 * d - 208 * e + 128) >> 8, 255);
-                int b = qBound(0, (298 * c + 516 * d + 128) >> 8, 255);
-
-                return qRgb(r, g, b);
-            };
-
-            // 转换两个像素点
-            rgbLine[x] = yuvToRgb(y0, u, v);
-            if (x + 1 < width) {
-                rgbLine[x + 1] = yuvToRgb(y1, u, v);
-            }
-        }
-    }
-
-    // 解锁视频帧
+    // 必须复制图像数据（原始数据会在unmap后失效）
+    QImage processedImage =  image.copy();
     cloneFrame.unmap();
-    if(image.isNull())qDebug()<<"图片为空";
-    // 镜像处理并发送信号
-    emit frameProcessed(image);
+    // 镜像处理（相机原始帧通常是镜像的）
+    emit frameProcessed( processedImage.mirrored(false, true));
 }
-

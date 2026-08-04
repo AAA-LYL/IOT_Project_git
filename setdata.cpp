@@ -7,10 +7,6 @@ setdata::setdata(QWidget *parent) :
 {
     ui->setupUi(this);
     setWindowTitle("数据阈值");
-    //临时修改
-    ui->data3_low->setMaximum(150000);//设置气压最高值
-    ui->data5_low->setMaximum(10000);//设置海拔最高值
-    //
     ui->data_low->setText(QString("%1的阈值上限%2").arg(tabelname[0]).arg(tresholds[0]));
     ui->data_height->setText(QString("%1的阈值下限%2").arg(tabelname[0]).arg(treshoudls_low[0]));
     ui->data_low_3->setText(QString("%1的阈值上限%2").arg(tabelname[1]).arg(tresholds[1]));

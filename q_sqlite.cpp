@@ -1,14 +1,13 @@
 #include "q_sqlite.h"
 #include "ui_q_sqlite.h"
 #include <QScrollBar>
-#include "s_elect.h"
+#include "select.h"
 
 Q_SQLite::Q_SQLite(QWidget *parent,  int Room) :
     QWidget(parent),room(Room),
     ui(new Ui::Q_SQLite)
 {
     ui->setupUi(this);
-
     tableinit();//初始化
     this->setWindowTitle(QString("灯杆0%1的后台数据库").arg(room+1));
     DataCreatTable();
@@ -95,7 +94,7 @@ Q_SQLite::Q_SQLite(QWidget *parent,  int Room) :
     /////////////////////////end///////////////////////////
 
     ////////////////////////////筛选界面///////////////////////
-    s_elect *Select=new s_elect;
+    select *Select=new select;
     connect(ui->data_time_select,&QPushButton::clicked,this,[=]{
         if(ui->data_time_select->text()=="清除查询")
         {
@@ -121,7 +120,7 @@ Q_SQLite::Q_SQLite(QWidget *parent,  int Room) :
         }
     });
 
-    connect(Select,&s_elect::toSelect,this,[=](QString target,QDateTime start,QDateTime end)
+    connect(Select,&select::toSelect,this,[=](QString target,QDateTime start,QDateTime end)
     {
 
         if(target=="data"){
@@ -216,6 +215,7 @@ void Q_SQLite::tableinit()
     return model;
 }//获取data表
  ///////////////////////end//////////////////////////
+
 
 
 

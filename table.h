@@ -7,7 +7,6 @@
 #include <QSqlDatabase>
 #include <QSqlTableModel>
 #include <stdio.h>
-#include <QDateTime>
 #include "mainwindow.h"
 
 

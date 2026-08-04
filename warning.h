@@ -3,13 +3,17 @@
 #include "mainwindow.h"
 #include <QWidget>
 #include <QPoint>
-#include <QTime>
+
+
+enum warning_type {
+    error,
+    Warning
+};//警告枚举类型
 struct WarningInfo {
     QTime time;
     QString data;
     QString name;
 };
-
 namespace Ui {
 class warning;
 }

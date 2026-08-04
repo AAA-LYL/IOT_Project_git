@@ -4,11 +4,10 @@
 #include "camers.h"
 #include "image_http.h"
 #include "setdata.h"
-#include "local_controlpanel.h"
 //数据启动初始化
 bool IsDataEnabled[6]={1,1,1,1,1,0};//默认全部启动
-double tresholds[6]={1200,95,150000,95,5000,95};//数据高位阈值
-double treshoudls_low[6]={10,10,10,10.10,10,-1};//数据低位阈值
+double tresholds[6]={1200,95,95,95.3,95,90};//数据高位阈值
+double treshoudls_low[6]={10,20,20,20.20,20,-1};//数据低位阈值
 int get_dataIs_Index()
 {
     static int index=[]
@@ -23,16 +22,13 @@ int get_dataIs_Index()
 };//数据启用个数
 //end//
 QList<QCameraInfo> cameras;
+QCamera *Cameras[RoomMax];
 QString token;
-QString Photo_Dir;
 //主线程的构造函数
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
-    //摄像头初始化和信号连接
-
-    Photo_Dir=QString( QCoreApplication::applicationDirPath())+"/Photo/";
     ui->setupUi(this);
     cameras = QCameraInfo::availableCameras();   //获取所有相机的列表
     if (cameras.count() > 0) {//摄像头数量
@@ -40,11 +36,13 @@ MainWindow::MainWindow(QWidget *parent)
             qDebug() << cameraInfo.description();
         }
     }
+    for(int i=0;i<cameras.count();i++)
+    {
+        Cameras[i]=new QCamera(cameras.at(i));
+    }
 
-    //控制面板初始化和信号连接
     ControlPanel *Control[RoomMax];//创建控制面板
-    local_controlpanel *local = new local_controlpanel;
-    connect(ui->localroom,&QPushButton::clicked,this,[=]{local->show();});
+
     for(int i=0;i<RoomMax;i++)
     {
     Control[i]=new ControlPanel(NULL,i);//实例化控制面板
@@ -63,18 +61,6 @@ MainWindow::MainWindow(QWidget *parent)
         }
 
     }//摄像头切换绑定
-    for(int i=0;i<RoomMax;i++)
-    {
-        connect(Control[i]->camers,&Camers::up,local,[=](int index){
-            qDebug()<<"触发信号"<<index<<"我的摄像头"<<local->camers->cameraid;
-            if(index!=0&&index==local->camers->cameraid){local->camers->Mutex();}
-        });
-        connect(local->camers,&Camers::up,Control[i],[=](int index){
-            qDebug()<<"触发信号"<<index<<"我的摄像头"<<Control[i]->camers->cameraid;
-            if(index!=0&&index==Control[i]->camers->cameraid){Control[i]->camers->Mutex();}
-        });
-    }
-    //本地摄像头切换绑定
 
 
 
@@ -89,14 +75,14 @@ MainWindow::MainWindow(QWidget *parent)
 
         value_Index[i].room=i;
         //qDebug()<<"房间的room="<< Control[i]->value.room;
-        ui->roomchose->addItem(QString("房间0%1").arg(i+1));//添加可以选择的房间
+        ui->roomchose->addItem(QString("灯杆0%1").arg(i+1));//添加可以选择的房间
         connect(Control[i],&ControlPanel::returnroom,this,[=](int room)
         {
             PublishComand(room);
             Control[room]->value.led=value_Index[room].led;
         });//发布命令
         //end//
-        Control[i]->setWindowTitle(QString("房间0%1").arg(i+1));
+        Control[i]->setWindowTitle(QString("灯杆0%1").arg(i+1));
 
         //将接收到的消息处理好后发给房间//
         connect(this,&MainWindow::RoomData,Control[i],[=](data_value value)
@@ -113,9 +99,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     }
     room=ui->roomchose->currentIndex();//设置当前房间
-    ui->room->setText(QString("打开房间0%1的控制面板").arg(room+1));//显示当前房间
+    ui->room->setText(QString("打开灯杆0%1的控制面板").arg(room+1));//显示当前房间
     connect(ui->roomchose,QOverload<int>::of(&QComboBox::currentIndexChanged),this,[=](int dex){
-        room=dex;ui->room->setText(QString("打开房间0%1的控制面板").arg(room+1));});//修改时触发
+        room=dex;ui->room->setText(QString("打开灯杆0%1的控制面板").arg(room+1));});//修改时触发
     connect(ui->room,&QPushButton::clicked,this,[=]{Control[room]->show();});//控制面板打开按钮
 
     ///////////////////////////自动重连/////////////////////////
